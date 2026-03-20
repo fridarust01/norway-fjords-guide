@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Norway Adventure</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --faint: #f0ede8;
+    --border: #ddd8d0;
+    --water: #2d5f7a;
+    --water-light: #e8f2f7;
+    --mountain: #4a5c3e;
+    --mountain-light: #eef2eb;
+    --accent: #c9622a;
+    --white: #fefcf9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 420px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1a2e3b 0%, #2d5f7a 40%, #4a7a6a 100%);
+    display: flex;
+    align-items: flex-end;
+    padding: 0 60px 56px;
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 14px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 18px;
+  }
+
+  .hero-title em { font-style: italic; color: rgba(255,255,255,0.75); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  /* INTRO */
+  .intro {
+    max-width: 720px;
+    margin: 64px auto;
+    padding: 0 32px;
+  }
+
+  .intro p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 18px;
+  }
+
+  .intro p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.8;
+    margin: 8px 12px 0 0;
+    color: var(--water);
+  }
+
+  /* PRACTICAL BOX */
+  .practical {
+    background: var(--faint);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 24px 28px;
+    margin: 32px auto;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .practical-title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .practical ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 32px;
+  }
+
+  .practical ul li {
+    font-size: 14px;
+    color: #444;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .practical ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    text-align: center;
+    padding: 48px 32px 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* OPTION HEADERS */
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+  }
+
+  .option {
+    padding: 0 28px;
+    border-top: 2px solid var(--border);
+  }
+
+  .option:first-child {
+    border-right: 1px solid var(--border);
+    padding-left: 0;
+    border-color: var(--water);
+  }
+
+  .option:last-child {
+    border-color: var(--mountain);
+    padding-right: 0;
+  }
+
+  .option-header {
+    padding: 32px 0 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .option-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .option-a .option-tag { color: var(--water); }
+  .option-b .option-tag { color: var(--mountain); }
+
+  .option-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .option-a .option-name { color: var(--water); }
+  .option-b .option-name { color: var(--mountain); }
+
+  .option-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .option-verdict {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    margin-top: 4px;
+  }
+
+  .option-a .option-verdict {
+    background: var(--water-light);
+    color: var(--water);
+  }
+
+  .option-b .option-verdict {
+    background: var(--mountain-light);
+    color: var(--mountain);
+  }
+
+  /* DAY CARDS */
+  .day {
+    margin-bottom: 28px;
+  }
+
+  .day-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .option-a .day-title { color: var(--water); }
+  .option-b .day-title { color: var(--mountain); }
+
+  .day-body {
+    font-size: 14px;
+    color: #444;
+    line-height: 1.75;
+    margin-bottom: 12px;
+  }
+
+  /* IMAGE INSETS */
+  .day-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  /* HIGHLIGHTS */
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+  }
+
+  .hl {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .option-a .hl {
+    background: var(--water-light);
+    color: var(--water);
+  }
+
+  .option-b .hl {
+    background: var(--mountain-light);
+    color: var(--mountain);
+  }
+
+  /* NOTES */
+  .note {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-style: italic;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-top: 10px;
+  }
+
+  /* TIPS SECTION */
+  .tips {
+    background: var(--faint);
+    padding: 56px 32px;
+    margin-top: 0;
+  }
+
+  .tips-inner {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .tips-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 28px;
+    color: var(--ink);
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .tip-card {
+    background: var(--white);
+    border-radius: 8px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+  }
+
+  .tip-card-title {
+    font-weight: 500;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+
+  .tip-card-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 32px;
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .options-grid { grid-template-columns: 1fr; }
+    .option:first-child { border-right: none; padding-left: 0; border-bottom: 1px solid var(--border); padding-bottom: 40px; margin-bottom: 40px; }
+    .practical ul { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .hero { padding: 0 24px 40px; height: 360px; }
+    .intro { margin: 40px auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1531168556467-80aace0d0144?w=1400&q=80" alt="Norwegian fjord">
+  <div class="hero-content">
+    <div class="hero-eyebrow">July · Western Norway → Oslo</div>
+    <h1 class="hero-title">Norway,<br><em>two ways</em></h1>
+    <p class="hero-sub">Fjords, mountain passes, and one spectacular railway — your options for the perfect few days in Norway's west.</p>
+  </div>
+</div>
+
+<div class="intro" style="padding: 0 32px; margin: 56px auto;">
+  <p>You're starting in Bergen — the gateway to the Norwegian fjords — and making your way east to Oslo over two to three days. The landscapes here are genuinely among the most dramatic in Europe: water so still it mirrors the cliffs above, snow-capped peaks in midsummer, valleys so narrow the sun barely reaches the bottom.</p>
+  <p>Below are two ways to do it: one with a rental car, one entirely by train and boat. Both are beautiful. Both work with a three-year-old. They just offer different kinds of freedom.</p>
+</div>
+
+<div class="practical" style="padding: 24px 28px; margin: 0 auto 40px; max-width: 720px; background: #f0ede8; border-left: 3px solid #c9622a; border-radius: 0 8px 8px 0;">
+  <div class="practical-title">Before you book</div>
+  <ul>
+    <li>Fly into Bergen (BGO), out of Oslo (OSL)</li>
+    <li>July is peak season — book everything early</li>
+    <li>Flåmsbanen sells out weeks in advance</li>
+    <li>Nærøyfjord boats: reserve your preferred departure</li>
+    <li>One-way car rental Bergen → Oslo: ~€80–150 extra fee</li>
+    <li>Norway is expensive — budget accordingly</li>
+  </ul>
+</div>
+
+<div class="section-divider">Choose your adventure</div>
+
+<div class="options-grid">
+
+  <!-- OPTION A: CAR -->
+  <div class="option option-a">
+    <div class="option-header">
+      <div class="option-tag">Option A</div>
+      <div class="option-name">By rental car</div>
+      <div class="option-tagline">Maximum freedom, spontaneous stops, your own pace</div>
+      <span class="option-verdict">Best for: exploring off the beaten track</span>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Bergen Bryggen">
+      <div class="day-label">Day 1</div>
+      <div class="day-title">Bergen — arrive and breathe</div>
+      <div class="day-body">
+        Pick up your car at Bergen airport and head straight into the city centre. Walk the colourful wooden houses of Bryggen (a UNESCO site worth ten minutes of wandering), then take the Fløibanen funicular up to the viewpoint — a three-year-old will think this is the greatest thing that has ever happened. The view over the city and surrounding fjords is extraordinary.<br><br>
+        In the afternoon, drive south along Hardangerfjorden. Stop wherever looks beautiful — there are no wrong turns here. Overnight in Ulvik or Norheimsund, small villages right on the water.
+      </div>
+      <div class="highlights">
+        <span class="hl">Bryggen</span>
+        <span class="hl">Fløibanen funicular</span>
+        <span class="hl">Hardangerfjorden drive</span>
+      </div>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Flåmsbanen mountain scenery">
+      <div class="day-label">Day 2</div>
+      <div class="day-title">Flåmsbanen + Nærøyfjorden</div>
+      <div class="day-body">
+        Drive to Flåm via Voss — a scenic route through mountain valleys. Park in Flåm and board the Flåmsbanen: one of the world's steepest railways, dropping 864 metres through waterfalls and snowfields in about an hour. Pure magic, and children are completely captivated.<br><br>
+        Back in Flåm, board a fjord boat into the Nærøyfjord — the narrowest UNESCO-listed fjord in the world. Cliffs rise 1,700 metres on both sides. It's the kind of scenery that makes everyone go quiet. Overnight in Flåm or Aurland.
+      </div>
+      <div class="highlights">
+        <span class="hl">Flåmsbanen railway</span>
+        <span class="hl">Nærøyfjorden by boat</span>
+        <span class="hl">Aurland overnight</span>
+      </div>
+      <div class="note">Book Flåmsbanen and the fjord boat in advance at visitflam.com — they fill up fast in July.</div>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1603466182843-5a4b9d09b1b3?w=800&q=80" alt="Sognefjellsvegen mountain pass">
+      <div class="day-label">Day 3</div>
+      <div class="day-title">Sognefjellsvegen → Oslo</div>
+      <div class="day-body">
+        This is the route that makes the car option truly special. Drive National Scenic Route 55 over Sognefjellet — the highest mountain pass road in Northern Europe. In late July there is still snow at the top, the landscape is utterly lunar, and the drive takes your breath away.<br><br>
+        Descend through Jotunheimen, past Lillehammer and the Mjøsa lake, and into Oslo. Return the car at Gardermoen airport or Oslo city centre. Total driving: roughly 5–6 hours including stops.
+      </div>
+      <div class="highlights">
+        <span class="hl">Sognefjellsvegen scenic route</span>
+        <span class="hl">Jotunheimen views</span>
+        <span class="hl">Lillehammer</span>
+      </div>
+      <div class="note">The mountain road opens in late May/early June. In July it is reliably open, but check road conditions at vegvesen.no before you go.</div>
+    </div>
+  </div>
+
+  <!-- OPTION B: CAR FREE -->
+  <div class="option option-b">
+    <div class="option-header">
+      <div class="option-tag">Option B</div>
+      <div class="option-name">Car-free</div>
+      <div class="option-tagline">Sit back, watch the scenery — no driving required</div>
+      <span class="option-verdict">Best for: relaxed travel, no logistics stress</span>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Bergen Bryggen">
+      <div class="day-label">Day 1</div>
+      <div class="day-title">Bergen — arrive and explore</div>
+      <div class="day-body">
+        Take the airport bus or light rail into Bergen city centre (40 minutes, easy with luggage). Bergen is completely walkable and very child-friendly. Start with Bryggen, then the Fløibanen funicular for the best view in town.<br><br>
+        Bergen itself deserves a full afternoon — the covered market, the fish stalls, the narrow lanes behind Bryggen. Overnight in the city centre; the hotel options here are excellent and everything is within walking distance.
+      </div>
+      <div class="highlights">
+        <span class="hl">Bryggen</span>
+        <span class="hl">Fløibanen funicular</span>
+        <span class="hl">Bergen fish market</span>
+      </div>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Flåmsbanen">
+      <div class="day-label">Day 2</div>
+      <div class="day-title">Flåmsbanen + Nærøyfjorden</div>
+      <div class="day-body">
+        Take the morning train from Bergen to Myrdal (part of the Bergen Railway), then switch to the famous Flåmsbanen — the steep mountain railway that drops down to the tiny village of Flåm. This connection is seamless and the whole journey is spectacular.<br><br>
+        In Flåm, board the fjord cruise into the Nærøyfjord to Gudvangen. This is the undisputed highlight of any western Norway trip. From Gudvangen, a bus returns you to Voss, where you catch the train back toward your overnight in Flåm or Aurland — or continue toward Myrdal if you prefer.
+      </div>
+      <div class="highlights">
+        <span class="hl">Bergen Railway to Myrdal</span>
+        <span class="hl">Flåmsbanen</span>
+        <span class="hl">Nærøyfjord cruise</span>
+      </div>
+      <div class="note">This is the classic "Norway in a Nutshell" route. Pre-booking everything as a package at norwaynutshell.com is the simplest approach.</div>
+    </div>
+
+    <div class="day">
+      <img class="day-img" src="https://images.unsplash.com/photo-1465256410760-10640339c72a?w=800&q=80" alt="Bergen railway scenic">
+      <div class="day-label">Day 3</div>
+      <div class="day-title">The Bergen Railway to Oslo</div>
+      <div class="day-body">
+        The Bergensbanen — the Bergen-to-Oslo railway — is consistently listed among the most scenic train journeys in Europe. Seven hours through mountains, moorland, and the high plateau of Hardangervidda, with a top altitude of 1,237 metres. Bring snacks, grab window seats, and let the world go by.<br><br>
+        The train is excellent with children — wide seats, a café carriage, and enough changing scenery to keep small people interested for longer than you'd expect. You arrive at Oslo Central Station, right in the heart of the city.
+      </div>
+      <div class="highlights">
+        <span class="hl">Bergensbanen (7 hours)</span>
+        <span class="hl">Hardangervidda plateau</span>
+        <span class="hl">Arrive Oslo Central</span>
+      </div>
+      <div class="note">Book train seats at vy.no — reservations are mandatory in July. Window seats on the right side (when heading east) tend to offer slightly better views.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- TIPS -->
+<div class="tips">
+  <div class="tips-inner">
+    <div class="tips-title">A few things worth knowing</div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-card-title">Travelling with a three-year-old</div>
+        <div class="tip-card-body">Both options are genuinely good for small children. The funicular, the trains, and the boat are all hits. Norway has excellent facilities everywhere — changing rooms, family carriages, stroller-friendly paths. Pack rain gear regardless of forecast; weather changes fast.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-title">Costs to expect</div>
+        <div class="tip-card-body">Norway is expensive. Expect €15–25 for a simple lunch, €200–350 for a hotel night in peak season. The car option adds fuel and parking (not trivial). The train option bundles neatly and can be cheaper overall. Budget for both and decide what suits you.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-title">Book early — seriously</div>
+        <div class="tip-card-body">July is the busiest month of the Norwegian summer. Flåmsbanen, the Nærøyfjord boats, and popular hotels in Flåm and Aurland book out weeks ahead. Don't wait. Booking now is not premature.</div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-card-title">Weather in late July</div>
+        <div class="tip-card-body">Late July is Norway's warmest month — long days (it barely gets dark), temperatures 18–24°C in the valleys, cooler on the mountain pass. There is still snow at the top of Sognefjellsvegen even in July. It can rain — it often does. That's fine; the fjords look beautiful in low cloud too.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Made with care for your Norwegian adventure &nbsp;·&nbsp; Have a wonderful trip 🇳🇴
+</footer>
+
+</body>
+</html>
